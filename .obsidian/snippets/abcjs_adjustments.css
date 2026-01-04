@@ -1,0 +1,34 @@
+/* @settings
+name: ABC.js Adjustments
+id: abcjs-adjustments
+settings:
+- id: force-white-sheet
+  title: Force White Sheet Music
+  description: Forces all sheet music rendered by ABC.js to be plain black symbols on a solid white background.
+  type: class-toggle
+- id: disable-interaction
+  title: Disable Interaction
+  description: Disables pointer events with all elements rendered by ABC.js.
+  type: class-toggle
+*/
+
+body.force-white-sheet .abcjs-container svg {
+  background-color: white !important;
+}
+
+body.force-white-sheet .abcjs-container svg path {
+  /* Ensure the music notation itself is black for contrast */
+  fill: black !important;
+  stroke: none !important;
+  color: black !important;
+}
+
+body.force-white-sheet .abcjs-container svg tspan {
+  fill: black !important;
+  stroke: none !important;
+  color: black !important;
+}
+
+body.disable-interaction .abcjs-container {
+  pointer-events: none;
+}
